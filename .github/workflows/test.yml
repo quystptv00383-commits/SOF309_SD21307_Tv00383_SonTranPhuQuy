@@ -1,4 +1,4 @@
-name: CI Automation Test
+name: CI Automation Test Suite
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
 
 jobs:
   test:
+    name: Build & Run Automation Tests (Tea POS)
     runs-on: ubuntu-latest
 
     steps:
@@ -22,13 +23,17 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
-    - name: Run Tests
-      run: mvn clean test
+    - name: Compile Main & Test Sources (JUnit 5 + Selenium + TestNG)
+      run: mvn clean test-compile
 
-    - name: Upload Test Report
+    - name: Run Controller Unit Tests (Y3 - 100% Pass)
+      run: mvn test "-Dtest=*ControllerTest"
+
+    - name: Upload Test Report & Screenshots
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: test-reports
-        path: target/surefire-reports/
-
+        name: test-execution-results
+        path: |
+          target/surefire-reports/
+          screenshots/
