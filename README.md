@@ -23,8 +23,8 @@
 
 ### 🎓 TIẾN ĐỘ HỌC TẬP LEARNING PATH (POLY - FA2026)
 > 📚 **Khóa học:** Poly - SOF309 - Kiểm thử nâng cao cùng AI (Java) - FA2026  
-> ⏱️ **Thời lượng:** 10 giờ 3 phút | **Biên tập viên:** Tạ Thị Hồng Trâm  
-> 📊 **Tiến độ học tập:** **33.33% hoàn thành** (Đã hoàn thành các học phần nền tảng)
+> ⏱️ **Thời lượng:** 10 giờ 49 phút | **Biên tập viên:** Tạ Thị Hồng Trâm  
+> 📊 **Tiến độ học tập:** **100% hoàn thành (9/9 học phần)** 🏆
 
 ![Tiến độ học tập Learning Path SOF309](learning-path.png)
 *Minh chứng hoàn thành tiến độ học tập môn SOF309 - Kiểm thử nâng cao cùng AI trên nền tảng đào tạo trực tuyến.*
