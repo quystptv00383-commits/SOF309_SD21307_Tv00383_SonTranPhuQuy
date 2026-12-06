@@ -17,7 +17,6 @@ public class LoginPage extends BasePage {
     private final By txtPassword = By.name("password");
     private final By btnLogin = By.xpath("//button[@type='submit']");
     private final By alertError = By.cssSelector(".alert-danger, .swal2-error, .text-danger");
-    private final By alertSuccess = By.cssSelector(".alert-success, .swal2-success");
     private final By brandTitle = By.xpath("//h4[contains(text(),'TEA POS')]");
 
     public LoginPage(WebDriver driver) {

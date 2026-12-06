@@ -3,12 +3,8 @@ package com.poly.sof309.ui.tests;
 import com.poly.sof309.ui.pages.LoginPage;
 import com.poly.sof309.ui.pages.ProductPage;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.time.Duration;
 
 /**
  * =========================================================================
@@ -21,7 +17,7 @@ public class ProductTestNGTest {
     private WebDriver driver;
     private ProductPage productPage;
     private LoginPage loginPage;
-    
+
     private final String BASE_URL = "http://localhost:8080/teapos/login";
     private final String PRODUCT_URL = "http://localhost:8080/teapos/admin/sanpham";
 
@@ -31,20 +27,10 @@ public class ProductTestNGTest {
 
     @BeforeMethod(alwaysRun = true)
     public void setUp() {
-        ChromeOptions options = new ChromeOptions();
-        if (Boolean.parseBoolean(System.getenv("CI")) || Boolean.getBoolean("headless")) {
-            options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
-            options.addArguments("--window-size=1920,1080");
-        }
-
-        driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
-        driver.manage().window().maximize();
+        driver = WebDriverFactory.createChromeDriver();
         loginPage = new LoginPage(driver);
         productPage = new ProductPage(driver);
-        
+
         // Đăng nhập bằng tài khoản Quản trị viên thật trong CSDL để có session hợp lệ
         driver.get(BASE_URL);
         loginPage.login("admin", "12345678");
@@ -52,14 +38,8 @@ public class ProductTestNGTest {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        if (driver != null) {
-            try {
-                driver.quit();
-            } catch (Exception ignored) {
-            } finally {
-                driver = null;
-            }
-        }
+        WebDriverFactory.quitDriver(driver);
+        driver = null;
     }
 
     @Test(groups = {"smoke"}, priority = 1, description = "Kiểm tra tải trang quản lý danh sách món nước Tea POS")

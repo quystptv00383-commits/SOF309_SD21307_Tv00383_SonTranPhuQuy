@@ -3,9 +3,6 @@ package com.poly.sof309.ui.tests;
 import com.poly.sof309.ui.pages.LoginPage;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import java.time.Duration;
 
 /**
  * =========================================================================
@@ -16,30 +13,18 @@ import java.time.Duration;
 public class LoginTest {
     private WebDriver driver;
     private LoginPage loginPage;
-    
     private final String BASE_URL = "http://localhost:8080/teapos/login";
 
     @BeforeEach
     public void setUp() {
-        ChromeOptions options = new ChromeOptions();
-        if (Boolean.parseBoolean(System.getenv("CI")) || Boolean.getBoolean("headless")) {
-            options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
-            options.addArguments("--window-size=1920,1080");
-        }
-        
-        driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
-        driver.manage().window().maximize();
+        driver = WebDriverFactory.createChromeDriver();
         loginPage = new LoginPage(driver);
     }
 
     @AfterEach
     public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
+        WebDriverFactory.quitDriver(driver);
+        driver = null;
     }
 
     @Test
@@ -56,7 +41,7 @@ public class LoginTest {
     public void testLoginWrongPassword() {
         driver.get(BASE_URL);
         loginPage.login("admin", "wrong_password_999");
-        
+
         String currentUrl = driver.getCurrentUrl();
         Assertions.assertTrue(currentUrl.contains("/login"),
                 "Đăng nhập sai mật khẩu phải giữ nguyên tại trang đăng nhập /login");
@@ -67,7 +52,7 @@ public class LoginTest {
     public void testLoginSuccessUI() {
         driver.get(BASE_URL);
         loginPage.login("admin", "12345678");
-        
+
         String currentUrl = driver.getCurrentUrl();
         Assertions.assertTrue(currentUrl.contains("/admin/dashboard"),
                 "Đăng nhập Admin hợp lệ phải chuyển hướng thành công tới /admin/dashboard, URL thực tế: " + currentUrl);

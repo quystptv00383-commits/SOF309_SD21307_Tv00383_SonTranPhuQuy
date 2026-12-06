@@ -40,6 +40,8 @@
 * 🎭 [Minh chứng AI TestNG POM & Data-Driven - Y4 (docs/ai-logs/03_selenium_pom_ai.md)](./docs/ai-logs/03_selenium_pom_ai.md)
 * 🐛 [Minh chứng AI Debug Stack Trace thực tế - Y6 (docs/ai-logs/04_debug_logs_ai.md)](./docs/ai-logs/04_debug_logs_ai.md)
 * ⚙️ [Minh chứng AI Cấu hình CI/CD GitHub Actions - Y5 (docs/ai-logs/05_github_actions_ai.md)](./docs/ai-logs/05_github_actions_ai.md)
+* 🧹 [Minh chứng AI Code Review & Refactoring - Y6 (docs/ai-logs/06_code_review_ai.md)](./docs/ai-logs/06_code_review_ai.md)
+* 🎤 [Nội dung Slide Thuyết trình & Vấn đáp Bảo vệ (docs/SLIDE_THUYET_TRINH_BAO_VE.md)](./docs/SLIDE_THUYET_TRINH_BAO_VE.md)
 * 📖 [Cẩm nang hướng dẫn 6 tuần (docs/HUONG_DAN_CHI_TIET_6_TUAN.md)](./docs/HUONG_DAN_CHI_TIET_6_TUAN.md)
 
 ---
@@ -96,7 +98,7 @@ flowchart LR
 | **Tuần 3**<br>*(16/11 - 22/11)*<br>**Gặp Buổi 3** | • Thiết kế khung **Selenium Page Object Model (POM)** (**Y4 - P1**).<br>• Xây dựng các Page Classes (`LoginPage`, `RegisterPage`, `ProductPage`).<br>• Sử dụng `WebDriverWait` xử lý bất đồng bộ, tương tác DOM. | • Thư mục `src/test/java/.../ui/pages/`.<br>• Kịch bản Selenium mở Chrome chạy mượt mà ở local.<br>✅ **ĐÃ HOÀN THÀNH (Y4 - P1)** | **Chủ Nhật (22/11)**<br>Nộp link commit Selenium POM. |
 | **Tuần 4**<br>*(23/11 - 29/11)*<br>**Gặp Buổi 4** | • Nâng cấp **TestNG Framework** chuyên nghiệp (**Y4 - P2**).<br>• Gắn nhãn **`groups = "smoke"`** và ràng buộc `dependsOnMethods`.<br>• **`@DataProvider`** tự động test lặp nhiều tài khoản.<br>• **`ITestListener`** tự động chụp ảnh màn hình khi test fail. | • File cấu hình `testng.xml`.<br>• Thư mục `screenshots/` chứa ảnh lỗi.<br>• File `docs/ai-logs/03_selenium_pom_ai.md`.<br>✅ **ĐÃ HOÀN THÀNH (Y4 - P2)** | **Chủ Nhật (29/11)**<br>Nộp link commit TestNG & Data-Driven. |
 | **Tuần 5**<br>*(30/11 - 06/12)*<br>**Gặp Buổi 5** | • Cấu hình CI/CD với **GitHub Actions** (`.github/workflows/test.yml`) (**Xong Y5**).<br>• Chạy test chế độ Chrome Headless trên Ubuntu.<br>• Upload báo cáo kiểm thử & ảnh chụp lỗi lên tab **Artifacts**.<br>• Đưa stack trace lỗi cho AI phân tích debug (Y6). | • Tab **Actions** trên GitHub sáng đèn **Xanh (Pass)**.<br>• Tải được file zip báo cáo trong Artifacts (`test-execution-results`).<br>• File `docs/ai-logs/04_debug_logs_ai.md` & `05_github_actions_ai.md`.<br>✅ **ĐÃ HOÀN THÀNH (Y5)** | **Chủ Nhật (06/12)**<br>Nộp link tab GitHub Actions báo Xanh. |
-| **Tuần 6**<br>*(07/12)*<br>**Gặp Buổi 6 (Tổng kết)** | • Nhờ AI code review và tối ưu mã nguồn test (Y6).<br>• Rà soát đủ các file trong thư mục `docs/ai-logs/` để **đạt điểm A**.<br>• Chuẩn bị Slide thuyết trình bảo vệ (PowerPoint/PDF). | • Đầy đủ 6 file trong `docs/ai-logs/`.<br>• File nén `.zip` nộp bài lưu trữ.<br>• Slide thuyết trình sẵn sàng bảo vệ. | **Thứ 4 (09/12)**<br>Nộp file zip và Slide bảo vệ. |
+| **Tuần 6**<br>*(07/12)*<br>**Gặp Buổi 6 (Tổng kết)** | • Nhờ AI code review và tối ưu mã nguồn test (Y6).<br>• Rà soát đủ 6 file trong thư mục `docs/ai-logs/` để **đạt điểm A**.<br>• Chuẩn bị Slide thuyết trình bảo vệ & gói nộp `.zip`. | • Đầy đủ 6/6 file trong `docs/ai-logs/`.<br>• File `docs/SLIDE_THUYET_TRINH_BAO_VE.md` & gói `.zip`.<br>✅ **ĐÃ HOÀN THÀNH (Y6 — Sẵn sàng Bảo vệ)** | **Thứ 4 (09/12)**<br>Nộp file zip và Slide bảo vệ. |
 | **Tuần 7**<br>*(11/12, 14/12, 16/12)* | **BẢO VỆ ASSIGNMENT CHÍNH THỨC TRƯỚC GIẢNG VIÊN** | • Thuyết trình Slide (3 phút).<br>• Demo test chạy tự động (3 phút).<br>• Vấn đáp trực tiếp với Giảng viên. | **Bảo vệ tại lớp** |
 
 ---

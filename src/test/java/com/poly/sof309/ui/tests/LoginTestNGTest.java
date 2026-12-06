@@ -2,12 +2,8 @@ package com.poly.sof309.ui.tests;
 
 import com.poly.sof309.ui.pages.LoginPage;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.time.Duration;
 
 /**
  * =========================================================================
@@ -19,7 +15,6 @@ import java.time.Duration;
 public class LoginTestNGTest {
     private WebDriver driver;
     private LoginPage loginPage;
-    
     private final String BASE_URL = "http://localhost:8080/teapos/login";
 
     public WebDriver getDriver() {
@@ -28,30 +23,14 @@ public class LoginTestNGTest {
 
     @BeforeMethod(alwaysRun = true)
     public void setUp() {
-        ChromeOptions options = new ChromeOptions();
-        if (Boolean.parseBoolean(System.getenv("CI")) || Boolean.getBoolean("headless")) {
-            options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
-            options.addArguments("--window-size=1920,1080");
-        }
-        
-        driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
-        driver.manage().window().maximize();
+        driver = WebDriverFactory.createChromeDriver();
         loginPage = new LoginPage(driver);
     }
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        if (driver != null) {
-            try {
-                driver.quit();
-            } catch (Exception ignored) {
-            } finally {
-                driver = null;
-            }
-        }
+        WebDriverFactory.quitDriver(driver);
+        driver = null;
     }
 
     @DataProvider(name = "loginAccounts")
